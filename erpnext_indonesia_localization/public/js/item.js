@@ -1,3 +1,35 @@
+frappe.ui.form.on('Item', {
+	setup(frm) {
+		frm.set_query('barang_jasa_ref', function () {
+			const barang_jasa_mapping = {
+				A: "Barang",
+				B: "Jasa"
+			}
+
+			return {
+				filters: {
+					group: barang_jasa_mapping[frm.doc.barang_jasa_opt] || ["in", ["Barang", "Jasa"]]
+				}
+			};
+		});
+	},
+
+	barang_jasa_ref(frm) {
+		frm.set_query('barang_jasa_ref', function () {
+			const barang_jasa_mapping = {
+				A: "Barang",
+				B: "Jasa"
+			}
+
+			return {
+				filters: {
+					group: barang_jasa_mapping[frm.doc.barang_jasa_opt] || ["in", ["Barang", "Jasa"]]
+				}
+			};
+		});
+	}
+});
+
 frappe.ui.form.on('UOM Conversion Detail', {
 	custom_tax_uom_code: function (frm, cdt, cdn) {
 		let child = locals[cdt][cdn];
