@@ -1,4 +1,4 @@
-app_name = "erpnext_indonesia_localization"
+﻿app_name = "erpnext_indonesia_localization"
 app_title = "ERPNext Indonesia Localization"
 app_publisher = "Agile Technica"
 app_description = "Localization of ERPNext for Indonesia region, including Indonesia Tax and Charges feature"
@@ -155,7 +155,10 @@ after_install = "erpnext_indonesia_localization.utils.install.init_setup_eil"
 # }
 
 doc_events = {
-	"Sales Invoice": {
+	"Customer": {
+        "validate": "erpnext_indonesia_localization.erpnext_indonesia_localization.doc_events.customer.validate_customer_tax_ids"
+    },
+    "Sales Invoice": {
 		"before_cancel": [
 			"erpnext_indonesia_localization.erpnext_indonesia_localization.doc_events.sales_invoice.set_tin_status_before_cancel_si",
 			"erpnext_indonesia_localization.erpnext_indonesia_localization.doc_events.sales_invoice.set_si_had_tin_before"
@@ -381,3 +384,4 @@ fixtures = [
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
+
